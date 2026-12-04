@@ -1,0 +1,18 @@
+services:
+  flutter:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    platform: linux/amd64
+    working_dir: /app
+    volumes:
+      - .:/app
+      - pub-cache:/root/.pub-cache
+      - gradle-cache:/root/.gradle
+      # Guarda la llave de depuración: el SHA-1 registrado en Google no cambia.
+      - android-keys:/root/.android
+
+volumes:
+  pub-cache:
+  gradle-cache:
+  android-keys:
