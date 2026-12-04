@@ -1,0 +1,46 @@
+name: finanzas_jeff
+description: Control de gastos y deudas con un Excel en Google Drive como base de datos.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Arquitectura
+  flutter_bloc: ^9.1.0
+  equatable: ^2.0.5
+
+  # Google: inicio de sesión + Drive
+  google_sign_in: ^7.2.0
+  googleapis: ">=13.0.0 <16.0.0"
+  googleapis_auth: ^2.0.0
+  http: ^1.2.0
+
+  # Excel como base de datos
+  excel: ^4.0.6
+
+  # Utilidades
+  intl: any
+  path_provider: ^2.1.0
+
+  # Estados de cuenta: extracción local de texto + gráfico de evolución
+  file_picker: ^13.4.0
+  syncfusion_flutter_pdf: ^33.2.13
+  google_mlkit_text_recognition: ^0.14.0
+  fl_chart: ^0.69.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/Finanzas_Jeff.xlsx
