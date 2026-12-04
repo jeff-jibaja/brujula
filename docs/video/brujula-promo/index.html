@@ -1,0 +1,51 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"ground","type":"color","label":"Ground","default":"#F7F8FA"},
+    {"id":"ink","type":"color","label":"Ink","default":"#14213D"},
+    {"id":"accent","type":"color","label":"Accent","default":"#8CE0C9"},
+    {"id":"fontDisplay","type":"string","label":"Display face","default":"Outfit"},
+    {"id":"fontBody","type":"string","label":"Body face","default":"Inter"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+    <!-- 0.0 - 4.0  Hook -->
+    <div id="host-hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4" data-track-index="1" data-width="1920" data-height="1080"></div>
+    <!-- 4.0 - 7.0  Tension -->
+    <div id="host-tension" data-composition-id="tension" data-composition-src="compositions/tension.html" data-start="4" data-duration="3" data-track-index="2" data-width="1920" data-height="1080"></div>
+    <!-- 7.0 - 10.5  Reveal -->
+    <div id="host-reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="7" data-duration="3.5" data-track-index="3" data-width="1920" data-height="1080"></div>
+    <!-- 10.5 - 16.5  Proof -->
+    <div id="host-proof" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="10.5" data-duration="6" data-track-index="4" data-width="1920" data-height="1080"></div>
+    <!-- 16.5 - 20.5  Payoff -->
+    <div id="host-payoff" data-composition-id="payoff" data-composition-src="compositions/payoff.html" data-start="16.5" data-duration="4" data-track-index="5" data-width="1920" data-height="1080"></div>
+    <!-- 20.5 - 23.5  Claim -->
+    <div id="host-claim" data-composition-id="claim" data-composition-src="compositions/claim.html" data-start="20.5" data-duration="3" data-track-index="6" data-width="1920" data-height="1080"></div>
+    <!-- 23.5 - 27.0  End card -->
+    <div id="host-endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="23.5" data-duration="3.5" data-track-index="7" data-width="1920" data-height="1080"></div>
+    <!-- 27.0 - 30.0  Hold final -->
+    <div id="host-hold" data-composition-id="hold" data-composition-src="compositions/hold.html" data-start="27" data-duration="3" data-track-index="8" data-width="1920" data-height="1080"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

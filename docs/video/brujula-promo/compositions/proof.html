@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; font-family: var(--fontBody); }
+    .screen-bg { position: absolute; inset: 0; background-image: url('assets/images/deudas.png'); background-size: cover; background-position: center; }
+    .screen-bg::after { content: ""; position: absolute; inset: 0; background: rgba(247,248,250,0.5); }
+    #titulo { position: absolute; left: 120px; top: 110px; max-width: 1150px; font-family: var(--fontDisplay); font-weight: 800; font-size: 56px; line-height: 1.12; letter-spacing: -0.04em; color: var(--ink); mix-blend-mode: multiply; }
+    #dato { position: absolute; left: 120px; bottom: 150px; max-width: 1100px; font-family: var(--fontBody); font-weight: 800; font-size: 34px; line-height: 1.35; color: var(--ink); mix-blend-mode: multiply; }
+    #datoAcento { color: #29413A; }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <div class="screen-bg"></div>
+    <h1 id="titulo" class="clip" data-start="0.3" data-duration="3.5" data-track-index="0">Visa ****1714 \u00b7 Prioridad 1 \u00b7 TEA 109.83 %</h1>
+    <p id="dato" class="clip" data-start="3.7" data-duration="2.3" data-track-index="1">Saldo pendiente total <span id="datoAcento">S/ 29.651,07</span></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".screen-bg", { backgroundSize: "100%", backgroundPosition: "50% 20%" }, { backgroundSize: "118%", backgroundPosition: "52% 28%", duration: 5, ease: "power2.inOut" }, 0);
+    tl.fromTo("#titulo", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18, ease: "power4.out" }, 0.3);
+    tl.fromTo("#dato", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.16, ease: "power4.out" }, 3.7);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>
